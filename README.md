@@ -1,2 +1,36 @@
-# Photo
-Tools for Photography
+# Photo – Instagram prep
+
+`ig_prep.py` turns a folder of camera JPGs into Instagram-ready images:
+
+- letterboxes each photo onto a solid background with a fixed aspect ratio (default **1:1**)
+- scales to the target width (default **1080 px**) with Lanczos resampling
+- applies output sharpening (unsharp mask, radius 0.8 / 70 % / threshold 2)
+- converts to sRGB, saves high-quality JPEG (q95, 4:4:4) into `<folder>/IG_bg/`
+
+Originals are never modified. Re-running overwrites files in `IG_bg`.
+
+## Setup
+
+```
+pip install -r requirements.txt
+```
+
+## Usage
+
+```
+python ig_prep.py "E:\Fotos\a6500\2026-12-13"
+python ig_prep.py "E:\Fotos\a6500\2026-12-13" --ratio 4:5 --bg offwhite
+python ig_prep.py "E:\Fotos\a6500\2026-12-13" --width 1440 --bg "#1C1C1C" --margin 40
+```
+
+Windows paths also work when run from WSL (`E:\...` → `/mnt/e/...`).
+
+| Option | Default | Notes |
+|---|---|---|
+| `--ratio W:H` | `1:1` | Instagram supports `4:5` (portrait) to `1.91:1` (landscape) |
+| `--width PX` | `1080` | height = width × H / W |
+| `--bg COLOR` | `black` | presets: `black`, `white`, `offwhite` (#F5F5F0), `charcoal` (#1C1C1C), `grey`; or any hex / CSS color |
+| `--margin PX` | `0` | minimum padding around the photo, for a framed look |
+| `--quality N` | `95` | JPEG quality |
+| `--sharpen R,P,T` | `0.8,70,2` | unsharp mask radius, percent, threshold |
+| `--no-sharpen` | | disable sharpening |
