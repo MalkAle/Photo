@@ -3,7 +3,8 @@
 
 Every JPG in the given folder is letterboxed onto a solid background so it has
 a fixed aspect ratio (default 1:1), scaled to the target width (default 1080 px),
-sharpened for screen output, and saved to <folder>/IG_bg/.
+sharpened for screen output, stripped of all metadata (EXIF, GPS, XMP)
+and saved to <folder>/IG_bg/.
 
 Example:
     python ig_prep.py "E:\\Fotos\\a6500\\2026-12-13"
@@ -21,7 +22,6 @@ from PIL import Image, ImageCms, ImageColor, ImageFilter, ImageOps
 
 OUTPUT_DIR_NAME = "IG_bg"
 JPG_SUFFIXES = {".jpg", ".jpeg"}
-EXIF_ORIENTATION = 0x0112
 
 COLOR_PRESETS = {
     "black": "#000000",
@@ -119,8 +119,6 @@ def fit_and_sharpen(img, box_w, box_h, sharpen):
 
 def process_image(src, dst, cfg):
     with Image.open(src) as original:
-        exif = original.getexif()
-        exif.pop(EXIF_ORIENTATION, None)  # rotation gets baked into the pixels
         original_size = original.size
         img = ImageOps.exif_transpose(original)
         img = to_srgb(img)
@@ -141,8 +139,7 @@ def process_image(src, dst, cfg):
         quality=cfg.quality,
         subsampling=0,  # 4:4:4 chroma, keeps colors crisp before IG recompresses
         optimize=True,
-        icc_profile=SRGB_ICC_BYTES,
-        exif=exif.tobytes(),
+        icc_profile=SRGB_ICC_BYTES,  # color profile only; EXIF/XMP/GPS are not written
     )
     return original_size, canvas.size
 

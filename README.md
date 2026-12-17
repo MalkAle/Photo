@@ -5,6 +5,7 @@
 - letterboxes each photo onto a solid background with a fixed aspect ratio (default **1:1**)
 - scales to the target width (default **1080 px**) with Lanczos resampling
 - applies output sharpening (unsharp mask, radius 0.8 / 70 % / threshold 2)
+- removes all metadata (EXIF incl. camera/lens/GPS, XMP, comments); only the sRGB color profile is kept
 - converts to sRGB, saves high-quality JPEG (q95, 4:4:4) into `<folder>/IG_bg/`
 
 Originals are never modified. Re-running overwrites files in `IG_bg`.
