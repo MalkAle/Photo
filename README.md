@@ -35,3 +35,23 @@ Windows paths also work when run from WSL (`E:\...` → `/mnt/e/...`).
 | `--quality N` | `95` | JPEG quality |
 | `--sharpen R,P,T` | `0.8,70,2` | unsharp mask radius, percent, threshold |
 | `--no-sharpen` | | disable sharpening |
+
+# Split a landscape photo for swiping
+
+`ig_split.py` cuts landscape photos down the middle into two tiles, so followers swipe to see the second half.
+
+```
+python ig_split.py "E:\Fotos\a6500\2026-12-13\_DSC0001.jpg"
+python ig_split.py photo1.jpg photo2.jpg --ratio 1:1
+python ig_split.py photo1.jpg --pad --bg offwhite
+```
+
+Output goes to `IG_bg/` next to each photo: `<name>_split_1.jpg` (left) and `<name>_split_2.jpg` (right).
+
+| Option | Default | Notes |
+|---|---|---|
+| `--ratio` | `auto` | `4:5`, `1:1`, or `auto` (whichever crops less; 3:2 photos get 4:5) |
+| `--width PX` | `1080` | width of each tile |
+| `--pad` | | keep the whole photo and fill with `--bg` instead of cropping |
+
+`--bg`, `--quality`, `--sharpen` and `--no-sharpen` work as in `ig_prep.py`.
