@@ -55,3 +55,21 @@ Output goes to `IG_bg/` next to each photo: `<name>_split_1.jpg` (left) and `<na
 | `--pad` | | keep the whole photo and fill with `--bg` instead of cropping |
 
 `--bg`, `--quality`, `--sharpen` and `--no-sharpen` work as in `ig_prep.py`.
+
+# Merge two photos
+
+`ig_merge.py` joins two photos into a single image, side by side (default) or stacked. The photos keep their original resolution: no resizing or sharpening. If their heights differ (widths when stacked), the larger photo is cropped equally on both sides to match.
+
+```
+python ig_merge.py "E:\Fotos\a6500\2026-12-13\a.jpg" "E:\Fotos\a6500\2026-12-13\b.jpg"
+python ig_merge.py a.jpg b.jpg --vertical
+python ig_merge.py a.jpg b.jpg --output "E:\Fotos\merged"
+```
+
+The first photo goes left (or on top). The result is saved without metadata as `<name1>_<name2>_merged.jpg` in the folder of the first photo.
+
+| Option | Default | Notes |
+|---|---|---|
+| `-v`, `--vertical` | | stack top/bottom instead of side by side |
+| `-o`, `--output` | folder of the first photo | another folder, or a full `.jpg` path |
+| `--quality N` | `95` | JPEG quality |
